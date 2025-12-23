@@ -1,0 +1,70 @@
+services:
+    
+    php_reservation:
+        container_name: php_reservation
+        build: .docker/php
+        secrets:
+            - postgres-user
+            - postgres-db
+            - postgres-password
+        environment:
+            DATABASE_HOST: db_reservation
+            DATABASE_PORT: 5432
+            DATABASE_USER_FILE: /run/secrets/postgres-user
+            DATABASE_PASSWORD_FILE: /run/secrets/postgres-password
+            DATABASE_NAME_FILE: /run/secrets/postgres-db
+        working_dir: /www/symfony
+        volumes:
+            -   './symfony/:/www/symfony'
+        healthcheck:
+            test: ["CMD", "php", "-v"]
+            interval: 30s
+            timeout: 10s
+            retries: 3
+            start_period: 40s
+            
+    db_reservation:
+        container_name: db_reservation
+        image: postgres:18.1-alpine3.23
+        secrets:
+            - postgres-user
+            - postgres-password
+            - postgres-db
+        environment:
+            POSTGRES_USER_FILE: /run/secrets/postgres-user
+            POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+            POSTGRES_DB_FILE: /run/secrets/postgres-db
+        volumes:
+            -   '.docker/postgresql/data:/var/lib/postgresql'
+        ports:
+            -   "5432:5432"
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U $(cat /run/secrets/postgres-user)"]
+            interval: 30s
+            timeout: 10s
+            retries: 3
+            start_period: 40s
+            
+    web_server:
+        container_name: web_server
+        image: nginx:1.28-alpine3.21
+        working_dir: /www
+        volumes:
+            -   './symfony/:/www/symfony'
+            -   './.docker/nginx/reservation.conf:/etc/nginx/conf.d/default.conf'
+        ports:
+            -   "8080:80"
+        healthcheck:
+            test: ["CMD", "wget", "--spider", "-q", "http://localhost:80"]
+            interval: 30s
+            timeout: 10s
+            retries: 3
+            start_period: 40s
+
+secrets:
+    postgres-user:
+        file: ./.docker/secrets/postgres-user
+    postgres-password:
+        file: ./.docker/secrets/postgres-password
+    postgres-db:
+        file: ./.docker/secrets/postgres-db
