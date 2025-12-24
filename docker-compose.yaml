@@ -2,6 +2,9 @@ services:
     
     php_reservation:
         container_name: php_reservation
+        depends_on:
+            db_reservation:
+                condition: service_healthy
         build: .docker/php
         secrets:
             - postgres-user
@@ -17,10 +20,13 @@ services:
         volumes:
             -   './symfony/:/www/symfony'
         healthcheck:
-            test: ["CMD", "php", "-v"]
-            interval: 30s
-            timeout: 10s
-            retries: 3
+            test: ["CMD-SHELL", "php -r \"\$dbh = new PDO('pgsql:host=db_reservation;port=5432;
+            dbname=file_get_contents('/run/secrets/postgres-db')',
+            file_get_contents('/run/secrets/postgres-user'),
+            file_get_contents('/run/secrets/postgres-password'));\" && echo 'OK' || exit 1"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
             start_period: 40s
             
     db_reservation:

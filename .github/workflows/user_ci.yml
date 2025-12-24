@@ -1,0 +1,38 @@
+name: user pipeline CI
+
+on:
+    push:
+        branches: ["main", "dev"]
+    pull_request:
+        branches: ["main"]
+    
+jobs:
+    build-and-test:
+        runs-on: ubuntu-latest
+        
+        steps:
+            - name: install checkout
+              uses: actions/checkout@v6
+              
+            - name: check docker
+              run: |
+                  docker -v
+                  docker compose version
+            
+            - name: build docker
+              run: docker compose -f docker-compose.yaml build
+              
+            - name: start all containers
+              run: docker compose up -d
+              
+            - name: wait for php reservation container
+              run: docker inspect $(docker compose ps -q php_reservation) | jq -e
+                '.[0].State.Health.Status == "Healthy"'
+            
+            - name: composer install
+              run: |
+                  docker compose exec -T php_reservation composer install \
+                  --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+                  
+            - name: run test
+              run: docker compose exec -T php_reservation php bin/phpUnit --testdox
