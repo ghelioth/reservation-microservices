@@ -1,0 +1,42 @@
+{# templates/login/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="d-flex justify-content-center">
+            <form action="{{ path('user_login') }}" method="post">
+                <fieldset class="border p-3">
+                    <legend class="text-center fw-bold">CONNEXION</legend>
+                    <fieldset class="border p-3">
+                        <label class="form-label" for="username">Email :</label>
+                        <input class="form-control" type="text" id="username" name="_username" placeholder="exemple@solume.fr" value="{{ last_username }}" required>
+                    </fieldset>
+
+                    <fieldset class="border p-3 mt-4">
+                        <label class="form-label" for="password">Mot de passe :</label>
+                        <input class="form-control" type="password" id="password" name="_password" placeholder="××××××××××" required>
+                    </fieldset>
+
+                    {% if error %}
+                        <div class="text-center alert alert-danger mt-4">
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        </div>
+                    {% endif %}
+
+                    <fieldset class="text-center border p-3 mt-4">
+                        {# If you want to control the URL the user is redirected to on success#}
+                        <input type="hidden" name="_app_home_page" value="/account">
+                        <button class="btn btn-primary" type="submit">Se connecter</button>
+                    </fieldset>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+
+
+
+{% endblock %}
+
+

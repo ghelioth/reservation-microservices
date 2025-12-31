@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Solu-Me - utilisateurs{% endblock %}
+
+{% block body %}
+
+<div class="container">
+    <h1 class="mt-4">Liste des utilisateurs</h1>
+        <table class="table table-hover mt-4">
+            <thead>
+            <tr>
+{#                <th scope="col">ID</th>#}
+                <th scope="col">Full Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Phone</th>
+{#                <th scope="col">Rôle(s)</th>#}
+                <th scope="col">Status</th>
+{#                <th scope="col">Inscrit le</th>#}
+{#                <th scope="col">Maj le</th>#}
+            </tr>
+            </thead>
+            {% for user in users %}
+                <tbody>
+                    <tr class="table-light">
+{#                        <td>{{ user.id }}</td>#}
+                        <td>{{ user.fullName }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.phone }}</td>
+{#                        <td>#}
+{#                            {% for role in user.roles %}#}
+{#                                {{ role }}#}
+{#                            {% endfor %}#}
+{#                        </td>#}
+                        <td>
+                            {% if user.isActive  %}
+                                <span class="badge rounded-pill bg-success">En ligne</span>
+                            {% else  %}
+                                <span class="badge rounded-pill bg-danger">Deconnecté.e</span>
+                            {% endif  %}
+                        </td>
+{#                        <td>{{ user.createdAt|date('d/m/y') }}</td>#}
+{#                        <td>{{ user.updatedAt|date('d/m/y') }}</td>#}
+                    </tr>
+                </tbody>
+            {% endfor %}
+        </table>
+</div>
+{% endblock %}

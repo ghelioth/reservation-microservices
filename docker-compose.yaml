@@ -20,10 +20,17 @@ services:
         volumes:
             -   './symfony/:/www/symfony'
         healthcheck:
-            test: ["CMD-SHELL", "php -r \"\$dbh = new PDO('pgsql:host=db_reservation;port=5432;
-            dbname=file_get_contents('/run/secrets/postgres-db')',
-            file_get_contents('/run/secrets/postgres-user'),
-            file_get_contents('/run/secrets/postgres-password'));\" && echo 'OK' || exit 1"]
+            test: >
+                php -r '
+                    $$db=trim(file_get_contents("/run/secrets/postgres-db"));
+                    $$user=trim(file_get_contents("/run/secrets/postgres-user"));
+                    $$pass=trim(file_get_contents("/run/secrets/postgres-password"));
+                    $$dsn="pgsql:host=db_reservation;port=5432;dbname=".$$db;
+                    try { new PDO($$dsn,$$user,$$pass,[PDO::ATTR_TIMEOUT=>2]);
+                            echo "OK\n";
+                            exit(0); }
+                    catch (Throwable $$e) { echo "FAIL: ".$$e->getMessage()."\n"; exit(1); }
+                '
             interval: 10s
             timeout: 5s
             retries: 5
@@ -53,6 +60,9 @@ services:
             
     web_server:
         container_name: web_server
+        depends_on:
+            php_reservation:
+                condition: service_healthy
         image: nginx:1.28-alpine3.21
         working_dir: /www
         volumes:
@@ -61,7 +71,7 @@ services:
         ports:
             -   "8080:80"
         healthcheck:
-            test: ["CMD", "wget", "--spider", "-q", "http://localhost:80"]
+            test: ["CMD", "curl", "-f", "http://localhost"]
             interval: 30s
             timeout: 10s
             retries: 3

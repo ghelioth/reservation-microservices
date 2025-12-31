@@ -28,7 +28,7 @@ class AppFixtures extends Fixture
                 ->setFullName($this->faker->name())
                 ->setPhone($this->faker->phoneNumber())
                 ->setIsActive($this->faker->boolean())
-                ->setRoles(['USER_ROLE'])
+                ->setRoles(['ROLE_USER'])
                 ->setPlainPassword($this->faker->password());
 
             $manager->persist($user);
