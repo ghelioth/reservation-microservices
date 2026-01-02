@@ -6,6 +6,7 @@ use App\Entity\User;
 use App\Form\ProfileUpdateForm\UpdateEmailType;
 use App\Form\ProfileUpdateForm\UpdateNameType;
 use App\Form\ProfileUpdateForm\UpdateNumberType;
+use App\Form\ProfileUpdateForm\UpdatePasswordType;
 use App\Form\UserRegistrationType;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -135,6 +136,20 @@ final class UserController extends AbstractController
         }
 
         return $this->render('user/Updates/updateNumber.html.twig', [
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('update/password/{id}', name: 'password_edit', methods: ['GET', 'POST'])]
+    public function modifyPassword(EntityManagerInterface $manager, User $user, Request $request): Response
+    {
+        $form = $this->createForm(UpdatePasswordType::class, $user);
+
+        if ($response = $this->handleUpdateForm($form, $manager, $request)) {
+            return $response;
+        }
+
+        return $this->render('user/Updates/modifyPassword.html.twig', [
             'form' => $form,
         ]);
     }
