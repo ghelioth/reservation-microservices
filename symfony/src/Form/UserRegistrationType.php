@@ -105,9 +105,6 @@ class UserRegistrationType extends AbstractType
                     'label_attr' => [
                         'class' => 'form-label  mt-2',
                     ],
-                    'constraints' => [
-                        new Assert\NotBlank(),
-                    ]
                 ],
             ])
             ->add('CGU', CheckboxType::class, [

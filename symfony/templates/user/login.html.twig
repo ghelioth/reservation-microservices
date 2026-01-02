@@ -9,7 +9,8 @@
             <form action="{{ path('user_login') }}" method="post">
                 <fieldset class="border p-3">
                     <legend class="text-center fw-bold">CONNEXION</legend>
-                    <fieldset class="border p-3">
+                    <small class="d-flex justify-content-center">Nouveau sur ce site ?<a class="ms-1" href="{{ path('new_user') }}">Je m'inscris</a></small>
+                    <fieldset class="border p-3 mt-4">
                         <label class="form-label" for="username">Email :</label>
                         <input class="form-control" type="text" id="username" name="_username" placeholder="exemple@solume.fr" value="{{ last_username }}" required>
                     </fieldset>
@@ -25,7 +26,7 @@
                         </div>
                     {% endif %}
 
-                    <fieldset class="text-center border p-3 mt-4">
+                    <fieldset class="text-center p-3 mt-4">
                         {# If you want to control the URL the user is redirected to on success#}
                         <input type="hidden" name="_app_home_page" value="/account">
                         <button class="btn btn-primary" type="submit">Se connecter</button>

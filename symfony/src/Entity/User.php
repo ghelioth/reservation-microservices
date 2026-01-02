@@ -48,7 +48,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private array $roles = [];
 
     // would not be save in the database
-    #[Assert\NotBlank()]
     private ?string $plainPassword = null;
 
     /**

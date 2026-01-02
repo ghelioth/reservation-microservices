@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between">
+            {{ form_start(form, {'attr': {'id': 'formulaire', 'data-turbo': 'false'}}) }}
+            <fieldset class="border p-3">
+                <legend class="fw-bold fs-0 text-uppercase">Modifier votre nom et prénom</legend>
+                <fieldset class="border p-3">
+                    <legend class="fw-normal">Veuillez entrer votre nouvelle identité</legend>
+                    {{ form_row(form.fullName) }}
+                    <div class="d-flex justify-content-center">
+                        {{ form_row((form.Abandon)) }}
+                        {{ form_row(form.Confirmer) }}
+                    </div>
+                </fieldset>
+            </fieldset>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

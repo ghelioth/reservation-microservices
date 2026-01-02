@@ -35,6 +35,8 @@
                     <fieldset class="text-center p-3 mt-2">
                         {{ form_row(form.Valider) }}
                     </fieldset>
+
+                    <small class="d-flex justify-content-center mt-2">J'ai déjà un compte ?<a class="ms-1" href="{{ path('user_login') }}">Je me connecte</a></small>
                 </fieldset>
             {{ form_end(form) }}
         </div>

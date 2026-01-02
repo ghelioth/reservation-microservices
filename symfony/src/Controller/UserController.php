@@ -3,10 +3,14 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Form\ProfileUpdateForm\UpdateEmailType;
+use App\Form\ProfileUpdateForm\UpdateNameType;
+use App\Form\ProfileUpdateForm\UpdateNumberType;
 use App\Form\UserRegistrationType;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -36,7 +40,7 @@ final class UserController extends AbstractController
             // but, the original `$task` variable has also been updated
 
             $user = $form->getData();
-            $user = $user->setIsActive(false);
+            $user->setIsActive(false);
 
             $manager->Persist($user);
             $manager->flush();
@@ -53,8 +57,8 @@ final class UserController extends AbstractController
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         $error = $authenticationUtils->getLastAuthenticationError();
-
         $lastUsername = $authenticationUtils->getLastUsername();
+
         return $this->render('user/login.html.twig', [
             'last_username' => $lastUsername,
             'error' => $error
@@ -67,11 +71,70 @@ final class UserController extends AbstractController
         // Nothing to do here
     }
 
-    #[Route('update/{id}', name: 'user_edit', methods: ['GET', 'POST'])]
-    public function edit(User $user): Response
+    private function handleUpdateForm(
+        FormInterface $form,
+        EntityManagerInterface $manager,
+        Request $request
+    ): ?Response {
+        $form->handleRequest($request);
+
+        if (!$form->isSubmitted()) {
+            return null;
+        }
+
+        if ($form->get('Abandon')->isClicked()) {
+            return $this->redirectToRoute('app_home_page');
+        }
+
+        if ($form->isValid()) {
+            $entity = $form->getData();
+            $entity->setUpdatedAt(new \DateTimeImmutable());
+            $manager->flush();
+
+            return $this->redirectToRoute('user_list');
+        }
+
+        return null;
+    }
+
+    #[Route('update/name/{id}', name: 'name_edit', methods: ['GET', 'POST'])]
+    public function editName(EntityManagerInterface $manager, User $user, Request $request): Response
     {
-        $form = $this->createForm(UserRegistrationType::class, $user);
-        return $this->render('user/update.html.twig', [
+        $form = $this->createForm(UpdateNameType::class, $user);
+
+        if ($response = $this->handleUpdateForm($form, $manager, $request)) {
+            return $response;
+        }
+
+        return $this->render('user/Updates/updateName.html.twig', [
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('update/email/{id}', name: 'email_edit', methods: ['GET', 'POST'])]
+    public function editEmail(EntityManagerInterface $manager, User $user, Request $request): Response
+    {
+        $form = $this->createForm(UpdateEmailType::class, $user);
+
+        if ($response = $this->handleUpdateForm($form, $manager, $request)) {
+            return $response;
+        }
+
+        return $this->render('user/Updates/updateEmail.html.twig', [
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('update/number/{id}', name: 'number_edit', methods: ['GET', 'POST'])]
+    public function editNumber(EntityManagerInterface $manager, User $user, Request $request): Response
+    {
+        $form = $this->createForm(UpdateNumberType::class, $user);
+
+        if ($response = $this->handleUpdateForm($form, $manager, $request)) {
+            return $response;
+        }
+
+        return $this->render('user/Updates/updateNumber.html.twig', [
             'form' => $form,
         ]);
     }
