@@ -5,7 +5,7 @@
 
 {% block body %}
     <div class="container mt-5">
-        <div class="d-flex justify-content-center">
+        <div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
             <form action="{{ path('user_login') }}" method="post">
                 <fieldset class="border p-3">
                     <legend class="text-center fw-bold">CONNEXION</legend>
@@ -26,6 +26,10 @@
                         </div>
                     {% endif %}
 
+                    <small class="d-flex justify-content-between mt-1">
+                        <a class="ms-1" href="{{ path('app_home_page') }}">Mot de passe oublié ?</a>
+                    </small>
+
                     <fieldset class="text-center p-3 mt-4">
                         {# If you want to control the URL the user is redirected to on success#}
                         <input type="hidden" name="_app_home_page" value="/account">
@@ -35,9 +39,4 @@
             </form>
         </div>
     </div>
-
-
-
 {% endblock %}
-
-

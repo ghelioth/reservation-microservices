@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Solu-Me User Profile {% endblock %}
+
+{% block body %}
+    <div class="container mt-3">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center mb-2">
+                    <img src="{{ asset("images/default_picture/img.png") }}"
+                         class="col-md-3 rounded-circle mx-auto my-1" width="120" alt="Avatar"
+                    >
+                </div>
+
+                <div class="card mb-2">
+                    <div class="card-header fw-bold">Identité</div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">Nom(s)</h6>
+                        <h6 class="fw-bold">Prenom(s)</h6>
+                        <h6 class="fw-bold">Date de naissance</h6>
+                        <a class="btn btn-outline-primary btn-sm">Modifier</a>
+                    </div>
+                </div>
+
+                <div class="card mb-2">
+                    <div class="card-header fw-bold">Contacts</div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">Email</h6>
+                        <h6 class="fw-bold">Téléphone</h6>
+                        <a class="btn btn-outline-primary btn-sm">Modifier</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header fw-bold">Mon Adresse</div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">Adresse</h6>
+                        <h6 class="fw-bold">Commune</h6>
+                        <h6 class="fw-bold">Département</h6>
+                        <a class="btn btn-outline-primary btn-sm">Modifier</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card mb-3">
+                    <div class="card-header fw-bold">Mes Réservations</div>
+                    <div class="card-body">
+                        <p class="fw-bold">
+                            Trajets :
+                            <span style="background: rgb(0, 255, 157);
+                                color: white; width: 50px; height: 50px;
+                                border-radius: 150px;"
+                            >
+                                100
+                            </span>
+                        </p>
+
+                        <p class="fw-bold">
+                            Véhicules :
+                            <span style="background: rgb(0, 255, 157);
+                                color: white; width: 50px; height: 50px;
+                                border-radius: 150px;"
+                            >
+                                0
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header fw-bold">Mes achats</div>
+                    <div class="card-body text-center">
+                        <a class="btn btn-outline-primary btn-sm">Mes factures</a>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header fw-bold">Mon compte</div>
+                    <div class="card-body text-center">
+                        <a class="btn btn-outline-primary btn-sm">Mes documents</a>
+                    </div>
+                </div>
+
+                <div class="card border-danger">
+                    <div class="card-header text-danger">Sécurité</div>
+                    <div class="card-body text-center">
+                        <a class="btn btn-danger btn-sm">Changer mot de passe</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-center">
+            <div class="card bg-danger mt-2" style="width: 20vw; ">
+                <a class="btn btn-danger">Supprimer mon compte</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
