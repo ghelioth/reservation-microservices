@@ -6,18 +6,17 @@
     <div class="container mt-3">
         <div class="row">
             <div class="col-md-4">
-                <div class="card text-center mb-2">
+                <div class="text-center mb-2">
                     <img src="{{ asset("images/default_picture/img.png") }}"
-                         class="col-md-3 rounded-circle mx-auto my-1" width="120" alt="Avatar"
+                         class="col-md-3 rounded-circle mx-auto my-1" alt="Avatar"
+                         style="width: 250px; height: 250px;"
                     >
                 </div>
 
                 <div class="card mb-2">
                     <div class="card-header fw-bold">Identité</div>
                     <div class="card-body">
-                        <h6 class="fw-bold">Nom(s)</h6>
-                        <h6 class="fw-bold">Prenom(s)</h6>
-                        <h6 class="fw-bold">Date de naissance</h6>
+                        <h6 class="fw-bold">Nom complet</h6>
                         <a class="btn btn-outline-primary btn-sm">Modifier</a>
                     </div>
                 </div>
@@ -46,25 +45,29 @@
                 <div class="card mb-3">
                     <div class="card-header fw-bold">Mes Réservations</div>
                     <div class="card-body">
-                        <p class="fw-bold">
+                        <div class="fw-bold d-flex align-items-center justify-content-start mb-2">
                             Trajets :
-                            <span style="background: rgb(0, 255, 157);
-                                color: white; width: 50px; height: 50px;
-                                border-radius: 150px;"
+                            <span class="rounded-circle bg-success
+                                d-flex align-items-center
+                                justify-content-center
+                                text-white ms-3"
+                                  style="width: 50px; height: 50px;"
                             >
-                                100
+                                02
                             </span>
-                        </p>
+                        </div>
 
-                        <p class="fw-bold">
+                        <div class="fw-bold d-flex align-items-center justify-content-start">
                             Véhicules :
-                            <span style="background: rgb(0, 255, 157);
-                                color: white; width: 50px; height: 50px;
-                                border-radius: 150px;"
+                            <span class="rounded-circle bg-success
+                                d-flex align-items-center
+                                justify-content-center
+                                text-white ms-3"
+                                  style="width: 50px; height: 50px;"
                             >
                                 0
                             </span>
-                        </p>
+                        </div>
                     </div>
                 </div>
 
