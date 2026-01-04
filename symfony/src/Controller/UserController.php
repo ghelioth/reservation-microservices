@@ -18,6 +18,10 @@ final class UserController extends AbstractController
     #[Route('profile', name: 'user_profile', methods: ['GET'])]
     public function profile(): Response
     {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+
+        $user = $this->getUser();
+
         return $this->render('user/userprofile.html.twig',
         );
     }

@@ -29,7 +29,7 @@ final class UserUpdatesController extends AbstractController
         }
 
         if ($form->get('Abandon')->isClicked()) {
-            return $this->redirectToRoute('app_home_page');
+            return $this->redirectToRoute('user_profile');
         }
 
         if ($form->isValid()) {
@@ -37,7 +37,7 @@ final class UserUpdatesController extends AbstractController
             $entity->setUpdatedAt(new \DateTimeImmutable());
             $manager->flush();
 
-            return $this->redirectToRoute('user_list');
+            return $this->redirectToRoute('user_profile');
         }
 
         return null;
@@ -46,6 +46,10 @@ final class UserUpdatesController extends AbstractController
     #[Route('name/{id}', name: 'name_edit', methods: ['GET', 'POST'])]
     public function editName(EntityManagerInterface $manager, User $user, Request $request): Response
     {
+        if ($user !== $this->getUser()) {
+            throw $this->createAccessDeniedException();
+        }
+
         $form = $this->createForm(UpdateNameType::class, $user);
 
         if ($response = $this->handleUpdateForm($form, $manager, $request)) {
@@ -60,6 +64,10 @@ final class UserUpdatesController extends AbstractController
     #[Route('email/{id}', name: 'email_edit', methods: ['GET', 'POST'])]
     public function editEmail(EntityManagerInterface $manager, User $user, Request $request): Response
     {
+        if ($user !== $this->getUser()) {
+            throw $this->createAccessDeniedException();
+        }
+
         $form = $this->createForm(UpdateEmailType::class, $user);
 
         if ($response = $this->handleUpdateForm($form, $manager, $request)) {
@@ -74,6 +82,10 @@ final class UserUpdatesController extends AbstractController
     #[Route('number/{id}', name: 'number_edit', methods: ['GET', 'POST'])]
     public function editNumber(EntityManagerInterface $manager, User $user, Request $request): Response
     {
+        if ($user !== $this->getUser()) {
+            throw $this->createAccessDeniedException();
+        }
+
         $form = $this->createForm(UpdateNumberType::class, $user);
 
         if ($response = $this->handleUpdateForm($form, $manager, $request)) {
@@ -88,6 +100,10 @@ final class UserUpdatesController extends AbstractController
     #[Route('password/{id}', name: 'password_edit', methods: ['GET', 'POST'])]
     public function modifyPassword(EntityManagerInterface $manager, User $user, Request $request): Response
     {
+        if ($user !== $this->getUser()) {
+            throw $this->createAccessDeniedException();
+        }
+
         $form = $this->createForm(UpdatePasswordType::class, $user);
 
         if ($response = $this->handleUpdateForm($form, $manager, $request)) {

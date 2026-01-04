@@ -8,44 +8,15 @@
             <div class="col-md-4">
                 <div class="text-center mb-2">
                     <img src="{{ asset("images/default_picture/img.png") }}"
-                         class="col-md-3 rounded-circle mx-auto my-1" alt="Avatar"
-                         style="width: 250px; height: 250px;"
+                         class="col-md-3 rounded-circle mx-auto my-1" alt="profil picture"
+                         style="width: 250px; height: 250px; object-fit: cover;"
                     >
                 </div>
 
-                <div class="card mb-2">
-                    <div class="card-header fw-bold">Identité</div>
-                    <div class="card-body">
-                        <h6 class="fw-bold">Nom complet</h6>
-                        <a class="btn btn-outline-primary btn-sm">Modifier</a>
-                    </div>
-                </div>
-
-                <div class="card mb-2">
-                    <div class="card-header fw-bold">Contacts</div>
-                    <div class="card-body">
-                        <h6 class="fw-bold">Email</h6>
-                        <h6 class="fw-bold">Téléphone</h6>
-                        <a class="btn btn-outline-primary btn-sm">Modifier</a>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-header fw-bold">Mon Adresse</div>
-                    <div class="card-body">
-                        <h6 class="fw-bold">Adresse</h6>
-                        <h6 class="fw-bold">Commune</h6>
-                        <h6 class="fw-bold">Département</h6>
-                        <a class="btn btn-outline-primary btn-sm">Modifier</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-8">
                 <div class="card mb-3">
                     <div class="card-header fw-bold">Mes Réservations</div>
                     <div class="card-body">
-                        <div class="fw-bold d-flex align-items-center justify-content-start mb-2">
+                        <div class="fw-bold d-flex align-items-center justify-content-between mb-2">
                             Trajets :
                             <span class="rounded-circle bg-success
                                 d-flex align-items-center
@@ -57,7 +28,7 @@
                             </span>
                         </div>
 
-                        <div class="fw-bold d-flex align-items-center justify-content-start">
+                        <div class="fw-bold d-flex align-items-center justify-content-between">
                             Véhicules :
                             <span class="rounded-circle bg-success
                                 d-flex align-items-center
@@ -84,11 +55,64 @@
                         <a class="btn btn-outline-primary btn-sm">Mes documents</a>
                     </div>
                 </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card mb-2">
+                    <div class="card-header fw-bold">Identité</div>
+                    <div class="card-body fw-bold d-flex align-items-center justify-content-between mb-2">
+                        <h6 class="fw-bold">
+                            {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                                {{ app.user.fullName }}
+                            {% else %}
+                                Nom complet
+                            {% endif %}
+                        </h6>
+                        <a href="{{ path('name_edit', { id: app.user.id }) }}" class="btn btn-outline-primary btn-sm">Modifier</a>
+                    </div>
+                </div>
+
+                <div class="card mb-2">
+                    <div class="card-header fw-bold">Contacts</div>
+                    <div class="card-body">
+                        <div class="fw-bold d-flex align-items-center justify-content-between mb-2">
+                            <h6 class="fw-bold">Email :</h6>
+                            <h6 class="fw-bold">
+                                {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                                    {{ app.user.email }}
+                                {% endif %}
+                            </h6>
+                            <a href="{{ path('email_edit', { id: app.user.id }) }}" class="btn btn-outline-primary btn-sm">Modifier</a>
+                        </div>
+
+                        <div class="fw-bold d-flex align-items-center justify-content-between mb-2">
+                            <h6 class="fw-bold">Téléphone :</h6>
+                            <h6 class="fw-bold">
+                                {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                                    {{ app.user.phone }}
+                                {% endif %}
+                            </h6>
+                            <a href="{{ path('number_edit', { id: app.user.id }) }}" class="btn btn-outline-primary btn-sm">Modifier</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header fw-bold">Mon Adresse</div>
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-2">Adresse</h6>
+                        <h6 class="fw-bold mb-2">Commune</h6>
+                        <h6 class="fw-bold mb-3">Département</h6>
+                        <div class="card-body text-center">
+                            <a class="btn btn-outline-primary btn-sm">Modifier</a>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="card border-danger">
                     <div class="card-header text-danger">Sécurité</div>
                     <div class="card-body text-center">
-                        <a class="btn btn-danger btn-sm">Changer mot de passe</a>
+                        <a href="{{ path('password_edit', { id: app.user.id }) }}" class="btn btn-danger btn-sm">Changer mot de passe</a>
                     </div>
                 </div>
             </div>
