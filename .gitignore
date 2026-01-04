@@ -1,3 +1,4 @@
 .docker/postgresql
 .docker/secrets
+.github/workflows/user_ci.yml
 .idea
